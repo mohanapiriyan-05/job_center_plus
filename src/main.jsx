@@ -13,7 +13,8 @@ ReactDOM.createRoot(
   <React.StrictMode>
 
     <GoogleOAuthProvider
-      clientId="602806926569-ohmmn2fu310npu17tbaeuj5fa5ej6851.apps.googleusercontent.com"
+      /* 🌟 Direct ID-ku pathila Environment Variable-ah maathiyachu */
+      clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
     >
 
       <BrowserRouter>
