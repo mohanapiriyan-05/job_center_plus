@@ -13,6 +13,9 @@ import {
   Loader2,
 } from "lucide-react";
 
+// 🌟 URL dynamic-ah dynamic change aahura mari set panniyaachu
+const API_BASE_URL = import.meta.env.VITE_DB_HOST || "http://localhost:5000";
+
 export default function AddJob() {
   const { t } = useTranslation();
 
@@ -47,9 +50,11 @@ export default function AddJob() {
     }
 
     try {
+      loading(true);
       setLoading(true);
 
-      const res = await axios.post("http://localhost:5000/api/jobs", formData);
+      // 🌟 Base URL template literal-ah change panniyaachu
+      const res = await axios.post(`${API_BASE_URL}/api/jobs`, formData);
 
       alert(res.data.message || t("jobAddedSuccess", "Job added successfully"));
 

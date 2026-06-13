@@ -15,7 +15,8 @@ import {
 
 import ApplyModal from "../ApplyModal/ApplyModal";
 
-const API_BASE_URL = "http://localhost:5000";
+// 🌟 Local URL-ku pathila Netlify matrum Local renduக்கும் set aahura mari Environment Variable maathiyachu
+const API_BASE_URL = import.meta.env.VITE_DB_HOST || "http://localhost:5000";
 
 export default function Jobs({ search }) {
   const { t } = useTranslation();

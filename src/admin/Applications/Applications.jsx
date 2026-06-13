@@ -17,7 +17,8 @@ import {
   BriefcaseBusiness,
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000";
+// 🌟 Local development matrum Netlify production renduக்கும் dynamic-ah set panniyaachu
+const API_URL = import.meta.env.VITE_DB_HOST || "http://localhost:5000";
 
 export default function Applications() {
   const [applications, setApplications] = useState([]);
